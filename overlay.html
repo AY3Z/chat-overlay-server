@@ -139,7 +139,7 @@
     <div id="messages"></div>
 
     <div class="inputBox">
-      <input id="msg" placeholder="Use ` key to type... " />
+      <input id="msg" placeholder="Use f1 key to type... " />
       <button onclick="send()">Send</button>
     </div>
   </div>
@@ -245,9 +245,17 @@
       if (e.key === "Enter") send();
     });
 
-    // Focus input field when main process sends the focus event via global hotkey
+    // 🔥 Updated with your highly reliable delayed focus handler
     ipcRenderer.on("focus-input", () => {
-      input.focus();
+      window.focus();
+
+      setTimeout(() => {
+        const targetInput = document.getElementById("msg");
+        if (targetInput) {
+          targetInput.focus();
+          targetInput.click();
+        }
+      }, 50);
     });
 
     // Direct listener to ensure input catches focus if window already has DOM focus

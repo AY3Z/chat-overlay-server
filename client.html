@@ -38,6 +38,14 @@
     .row {
       display: flex;
     }
+
+    .msg {
+      margin: 4px 0;
+    }
+
+    .user {
+      font-weight: bold;
+    }
   </style>
 </head>
 <body>
@@ -45,31 +53,55 @@
   <div id="messages"></div>
 
   <div class="row">
+    <input id="nameInput" placeholder="Name..." />
+  </div>
+
+  <div class="row">
     <input id="msgInput" placeholder="Type message..." />
     <button onclick="sendMessage()">Send</button>
   </div>
 
   <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+
   <script>
-    const socket = io("http://localhost:3000");
+    // ✅ CONNECT TO RENDER (NOT LOCALHOST)
+    const socket = io("https://chat-overlay-server-62gt.onrender.com");
 
     const messages = document.getElementById("messages");
-    const input = document.getElementById("msgInput");
+    const msgInput = document.getElementById("msgInput");
+    const nameInput = document.getElementById("nameInput");
 
-    socket.on("chat-message", (msg) => {
+    socket.on("chat-message", (data) => {
+      if (!data) return;
+
       const div = document.createElement("div");
-      div.innerText = msg;
+      div.className = "msg";
+
+      div.innerHTML =
+        `<span class="user" style="color:${data.color || 'white'}">
+          ${data.user || "Guest"}
+        </span>: ${data.msg}`;
+
       messages.appendChild(div);
       messages.scrollTop = messages.scrollHeight;
     });
 
     function sendMessage() {
-      const msg = input.value;
+      const msg = msgInput.value.trim();
       if (!msg) return;
 
-      socket.emit("chat-message", msg);
-      input.value = "";
+      socket.emit("chat-message", {
+        user: nameInput.value || "Guest",
+        msg: msg,
+        color: "white"
+      });
+
+      msgInput.value = "";
     }
+
+    msgInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") sendMessage();
+    });
   </script>
 
 </body>

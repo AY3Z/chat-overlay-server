@@ -9,27 +9,29 @@ function createWindow() {
     width: 350,
     height: 200,
     alwaysOnTop: true,   // THIS makes it an overlay
-    frame: false,        // no title bar (clean overlay look)
+    frame: false,        // No title bar (clean overlay look)
     transparent: true,
     resizable: false,
     webPreferences: {
       nodeIntegration: true,
       contextIsolation: false,
     },
+    focusable: true      // Added this to ensure the window accepts OS focus states
   });
 
   win.loadFile(path.join(__dirname, "overlay.html"));
 }
 
-// STEP 2 - Register global hotkey using backtick
+// STEP 2 — Register F1 global hotkey
 app.whenReady().then(() => {
   createWindow();
 
-  globalShortcut.register("`", () => {
+  globalShortcut.register("F1", () => {
     if (!win) return;
 
+    // Updated to force direct window presence and target input element
     win.show();
-    win.focus();
+    win.focus(); 
 
     win.webContents.send("focus-input");
   });
@@ -42,7 +44,7 @@ ipcMain.on("blur-window", () => {
   }
 });
 
-// STEP 3 - Cleanup shortcuts on exit
+// STEP 3 — Cleanup shortcuts on exit
 app.on("will-quit", () => {
   globalShortcut.unregisterAll();
 });

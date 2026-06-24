@@ -1,15 +1,13 @@
 {
-  "name": "chat-overlay-server",
+  "name": "chat-overlay",
   "version": "1.0.0",
-  "description": "Socket.IO chat server for overlay",
-  "main": "server.js",
+  "main": "main.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "electron ."
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "commonjs",
+  "devDependencies": {
+    "electron": "^42.4.1"
+  },
   "dependencies": {
     "cors": "^2.8.6",
     "express": "^5.2.1",
